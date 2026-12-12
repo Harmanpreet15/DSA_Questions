@@ -1,37 +1,43 @@
 // ------------------------LeetCode 295 : Find Median from Data Stream---------------------------
 
+// Whenever we have to find the median try using two priority queue one in reverse order and another in strainght order
+
+// if first list is bigger simply return its peek value
+// else if both have same size , then return the median of both lists peek value;
+
+
 import java.util.*;
 
-class MedianFinder {
+class MedianFinder{
 
-    PriorityQueue<Integer> small; 
-    PriorityQueue<Integer> large; 
+    PriorityQueue<Integer> pq1; 
+    PriorityQueue<Integer> pq2; 
 
     public MedianFinder(){
-        small = new PriorityQueue<>(Collections.reverseOrder());
-        large = new PriorityQueue<>();
+        pq1 = new PriorityQueue<>(Collections.reverseOrder());
+        pq2 = new PriorityQueue<>();
     }
 
     public void addNum(int num){
-        small.add(num);
-        large.add(small.poll());
+        pq1.add(num);
+        pq2.add(pq1.poll());
 
-        if(small.size() < large.size()){
-            small.add(large.poll());
+        if(pq1.size() < pq2.size()){
+            pq1.add(pq2.poll());
         }
     }
 
-    public double findMedian() {
-        if(small.size() > large.size()){
-            return small.peek();
+    public double findMedian(){
+        if(pq1.size() > pq2.size()){
+            return pq1.peek();
         }
 
-        return ((double)small.peek()+large.peek())/2;
+        return ((double)pq1.peek()+pq2.peek())/2;
 
     }
 }
 
-public class LeetCode295 {
+public class LeetCode295{
     public static void main(String[] args) {
 
         MedianFinder obj = new MedianFinder();
