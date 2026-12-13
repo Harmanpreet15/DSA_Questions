@@ -1,7 +1,12 @@
 // ----------------------LeetCode 50 : Pow(x, n)-------------------------
 
+// we can do it simply by using return Math.pow(x, n)
+// ----------but we can not use functions direclty sometimes so we have to optimize our approach
+
 // Optimized approach: Binary Exponentiation
 // Time	O(log n) --->  Power gets divided by 2 in every iteration
+
+// --but this is not running whole testcases...
 
 
 public class LeetCode50 {
